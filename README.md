@@ -2,7 +2,7 @@
 
 * Celestia Mocha test ağı uzun süredir aktif bir şekilde çalışıyor ve geliştirmeler sürekli devam ettiği için belirsiz bir süre zarfında çalışmaya devam edecek. Ağ şu an mocha-5 üzerinde çalışıyor (mocha-4'teki validatorler taşınmadı, mocha-5'te yeniden oluşturulması gerekiyor).
 
-* Bu kılavuz içerisinde adım adım ilerleyerek test ağında Validator, Fibre, Bridge ve Light Node çalıştırabilir, ağa katkıda bulunabilirsiniz. Kılavuz güncel sürümlere göre hazırlanmıştır (celestia-app v10.6.0-mocha, celestia-node v0.35.0-mocha).
+* Bu kılavuz içerisinde adım adım ilerleyerek test ağında Validator, Fibre, Bridge ve Light Node çalıştırabilir, ağa katkıda bulunabilirsiniz. Kılavuz güncel sürümlere göre hazırlanmıştır (celestia-app v11.0.0-mocha, celestia-node v0.36.0-mocha).
 
 * Full Storage Node tipi celestia-node'dan kaldırıldı. Bütün veriyi tutmak isteyenler Bridge Node'u --archival ile çalıştırabilir.
 
@@ -44,7 +44,7 @@ cd $HOME
 rm -rf celestia-app
 git clone https://github.com/celestiaorg/celestia-app.git
 cd celestia-app/
-APP_VERSION=v10.6.0-mocha
+APP_VERSION=v11.0.0-mocha
 git checkout tags/$APP_VERSION -b $APP_VERSION
 make install
 celestia-appd version
@@ -162,8 +162,8 @@ NOT: Ağda olan bütün durumları ve tx sonuçarı için [Explorer](https://tes
 - Fibre, celestia-app ile aynı sürümden indirilir.
 ```
 cd $HOME
-wget https://github.com/celestiaorg/celestia-app/releases/download/v10.6.0-mocha/fibre_Linux_x86_64.tar.gz
-wget https://github.com/celestiaorg/celestia-app/releases/download/v10.6.0-mocha/checksums.txt
+wget https://github.com/celestiaorg/celestia-app/releases/download/v11.0.0-mocha/fibre_Linux_x86_64.tar.gz
+wget https://github.com/celestiaorg/celestia-app/releases/download/v11.0.0-mocha/checksums.txt
 sha256sum --ignore-missing --check checksums.txt
 tar -xzf fibre_Linux_x86_64.tar.gz
 sudo mv fibre /usr/local/bin/
@@ -238,12 +238,14 @@ sudo systemctl restart fibre
 
 ## Güncelleme (Validator ve Fibre)
 
-- Bu bölüm, bu kılavuzla kurulmuş bir validator ve Fibre sunucusunu yeni sürüme geçirmek içindir. Son güncelleme: **v10.6.0-mocha**. Sonraki güncellemelerde sadece APP_VERSION satırını değiştirmeniz yeterlidir.
+- Bu bölüm, bu kılavuzla kurulmuş bir validator ve Fibre sunucusunu yeni sürüme geçirmek içindir. Son güncelleme: **v11.0.0-mocha**. Sonraki güncellemelerde sadece APP_VERSION satırını değiştirmeniz yeterlidir.
+- **v11.0.0-mocha koordineli (zorunlu) bir yükseltme.** Bütün validatorlerin bu sürümü kurması gerekiyor. Yeni sürüm, ağ v11'e geçene kadar mevcut sürümle çalışmaya devam eder; ağ, validatorlerin oy gücünün 5/6'sı sinyal verdikten 2 gün sonra v11'e geçer. Bu yüzden güncellemeyi beklemeden şimdi yapın.
+- v11 ile, Keplr/Web3Auth sosyal giriş olayında anahtarları açığa çıkan belirli hesaplar fonlarını sadece tek bir kurtarma (whitehat) adresine gönderebiliyor. Mocha'da bu listede üç test hesabı var.
 - Önce yeni sürümü derleyip indiriyoruz, sonra servisleri yeniden başlatıyoruz. Böylece node'un kapalı kaldığı süre birkaç saniye olur.
 
 ### celestia-app Güncellemek
 ```
-APP_VERSION=v10.6.0-mocha
+APP_VERSION=v11.0.0-mocha
 cd $HOME/celestia-app
 git fetch --tags
 git checkout -f tags/$APP_VERSION
@@ -259,7 +261,7 @@ sudo systemctl restart celestia-appd && sudo journalctl -u celestia-appd -f
 ### Fibre Güncellemek
 - Fibre, celestia-app ile aynı sürümden indirilir. Fibre verisini /data/fibre dışında bir yerde tutuyorsanız komutlardaki /data/fibre kısmını kendi klasörünüzle değiştirin.
 ```
-APP_VERSION=v10.6.0-mocha
+APP_VERSION=v11.0.0-mocha
 cd $HOME
 wget https://github.com/celestiaorg/celestia-app/releases/download/$APP_VERSION/fibre_Linux_x86_64.tar.gz
 wget https://github.com/celestiaorg/celestia-app/releases/download/$APP_VERSION/checksums.txt
@@ -321,13 +323,13 @@ cd $HOME
 rm -rf celestia-node
 git clone https://github.com/celestiaorg/celestia-node.git
 cd celestia-node/
-git checkout tags/v0.35.0-mocha
+git checkout tags/v0.36.0-mocha
 make build
 make install
 make cel-key
 ```
 
-- Versiyon Kontrol ```celestia version``` >>> v0.35.0-mocha
+- Versiyon Kontrol ```celestia version``` >>> v0.36.0-mocha
 
 ### Init İşlemi
 - Kendi consensus node'unuz varsa rpc-mocha.pops.one yerine onun IP'sini yazın (o node'da gRPC açık olmalı).
@@ -442,7 +444,7 @@ cd $HOME
 rm -rf celestia-node
 git clone https://github.com/celestiaorg/celestia-node.git
 cd celestia-node/
-git checkout tags/v0.35.0-mocha
+git checkout tags/v0.36.0-mocha
 make build
 make install
 make cel-key
@@ -507,11 +509,11 @@ rm -rf $HOME/.celestia-light-mocha-5
 
 ## Bridge ve Light Node Güncelleme
 
-- Bu bölüm, bu kılavuzla kurulmuş bir Bridge veya Light Node'u yeni sürüme geçirmek içindir. Son güncelleme: **v0.35.0-mocha**. Sonraki güncellemelerde sadece NODE_VERSION satırını değiştirmeniz yeterlidir.
-- v0.35.0-mocha ile Bitswap kaldırıldı (yerine shrex kullanılıyor), JWT token iptali eklendi ve güvenlik/kararlılık düzeltmeleri geldi. Ağ genelinde ortak bir yükseltme zamanı yok, istediğiniz zaman güncelleyebilirsiniz.
+- Bu bölüm, bu kılavuzla kurulmuş bir Bridge veya Light Node'u yeni sürüme geçirmek içindir. Son güncelleme: **v0.36.0-mocha**. Sonraki güncellemelerde sadece NODE_VERSION satırını değiştirmeniz yeterlidir.
+- **v0.36.0-mocha zorunlu bir güncelleme.** celestia-app v11 desteği getiriyor. Ağ v11'e geçtiğinde eski sürümdeki Bridge ve Light Node'lar çalışmayı durduracak, bu yüzden v11 aktif olmadan önce güncelleyin.
 
 ### Go Güncellemek
-- v0.35.0-mocha'yı derlemek için Go 1.26.10 veya üstü gerekiyor. `go version` zaten 1.26.10 veya üstünü gösteriyorsa bu adımı atlayın.
+- celestia-node'u derlemek için Go 1.26.10 veya üstü gerekiyor. `go version` zaten 1.26.10 veya üstünü gösteriyorsa bu adımı atlayın.
 ```
 ver="1.26.10"
 cd $HOME
@@ -525,7 +527,7 @@ go version
 
 ### celestia-node Güncellemek
 ```
-NODE_VERSION=v0.35.0-mocha
+NODE_VERSION=v0.36.0-mocha
 cd $HOME/celestia-node
 git fetch --tags
 git checkout -f tags/$NODE_VERSION
