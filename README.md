@@ -2,7 +2,7 @@
 
 * Celestia Mocha test ağı uzun süredir aktif bir şekilde çalışıyor ve geliştirmeler sürekli devam ettiği için belirsiz bir süre zarfında çalışmaya devam edecek. Ağ şu an mocha-5 üzerinde çalışıyor (mocha-4'teki validatorler taşınmadı, mocha-5'te yeniden oluşturulması gerekiyor).
 
-* Bu kılavuz içerisinde adım adım ilerleyerek test ağında Validator, Fibre, Bridge ve Light Node çalıştırabilir, ağa katkıda bulunabilirsiniz. Kılavuz güncel sürümlere göre hazırlanmıştır (celestia-app v11.0.0-mocha, celestia-node v0.36.0-mocha).
+* Bu kılavuz içerisinde adım adım ilerleyerek test ağında Validator, Fibre, Bridge ve Light Node çalıştırabilir, ağa katkıda bulunabilirsiniz. Kılavuz güncel sürümlere göre hazırlanmıştır (celestia-app v11.0.1-mocha, celestia-node v0.36.0-mocha).
 
 * Full Storage Node tipi celestia-node'dan kaldırıldı. Bütün veriyi tutmak isteyenler Bridge Node'u --archival ile çalıştırabilir.
 
@@ -44,7 +44,7 @@ cd $HOME
 rm -rf celestia-app
 git clone https://github.com/celestiaorg/celestia-app.git
 cd celestia-app/
-APP_VERSION=v11.0.0-mocha
+APP_VERSION=v11.0.1-mocha
 git checkout tags/$APP_VERSION -b $APP_VERSION
 make install
 celestia-appd version
@@ -162,8 +162,8 @@ NOT: Ağda olan bütün durumları ve tx sonuçarı için [Explorer](https://tes
 - Fibre, celestia-app ile aynı sürümden indirilir.
 ```
 cd $HOME
-wget https://github.com/celestiaorg/celestia-app/releases/download/v11.0.0-mocha/fibre_Linux_x86_64.tar.gz
-wget https://github.com/celestiaorg/celestia-app/releases/download/v11.0.0-mocha/checksums.txt
+wget https://github.com/celestiaorg/celestia-app/releases/download/v11.0.1-mocha/fibre_Linux_x86_64.tar.gz
+wget https://github.com/celestiaorg/celestia-app/releases/download/v11.0.1-mocha/checksums.txt
 sha256sum --ignore-missing --check checksums.txt
 tar -xzf fibre_Linux_x86_64.tar.gz
 sudo mv fibre /usr/local/bin/
@@ -181,7 +181,7 @@ curl -s http://127.0.0.1:26657/abci_info | jq .result.response.app_version
 - FIBRE_HOME klasörünü celestia-app'ten farklı bir diskte seçin. Aşağıda örnek olarak /data/fibre kullanılmıştır.
 ```
 sudo mkdir -p /data/fibre
-sudo tee /etc/systemd/system/fibre.service > /dev/null <<EOF
+sudo tee /etc/systemd/system/fibre-mocha5.service > /dev/null <<EOF
 [Unit]
 Description=Celestia Fibre server
 After=network-online.target celestia-appd.service
@@ -200,8 +200,8 @@ EOF
 ### Fibre Başlatmak
 ```
 sudo systemctl daemon-reload
-sudo systemctl enable fibre
-sudo systemctl restart fibre && sudo journalctl -u fibre -f
+sudo systemctl enable fibre-mocha5
+sudo systemctl restart fibre-mocha5 && sudo journalctl -u fibre-mocha5 -f
 ```
 
 ### Fibre Portunu Açmak
@@ -232,20 +232,20 @@ celestia-appd query valaddr provider $(celestia-appd comet show-address)
 ```
 celestia-appd config sync --fibre-home /data/fibre --dry-run
 celestia-appd config sync --fibre-home /data/fibre
-sudo systemctl restart fibre
+sudo systemctl restart fibre-mocha5
 ```
 
 
 ## Güncelleme (Validator ve Fibre)
 
-- Bu bölüm, bu kılavuzla kurulmuş bir validator ve Fibre sunucusunu yeni sürüme geçirmek içindir. Son güncelleme: **v11.0.0-mocha**. Sonraki güncellemelerde sadece APP_VERSION satırını değiştirmeniz yeterlidir.
-- **v11.0.0-mocha koordineli (zorunlu) bir yükseltme.** Bütün validatorlerin bu sürümü kurması gerekiyor. Yeni sürüm, ağ v11'e geçene kadar mevcut sürümle çalışmaya devam eder; ağ, validatorlerin oy gücünün 5/6'sı sinyal verdikten 2 gün sonra v11'e geçer. Bu yüzden güncellemeyi beklemeden şimdi yapın.
+- Bu bölüm, bu kılavuzla kurulmuş bir validator ve Fibre sunucusunu yeni sürüme geçirmek içindir. Son güncelleme: **v11.0.1-mocha**. Sonraki güncellemelerde sadece APP_VERSION satırını değiştirmeniz yeterlidir.
+- **v11.0.1-mocha**, v11 için birkaç düzeltme ve iyileştirme içeriyor. Hem celestia-app'i hem Fibre'ı güncelleyin.
 - v11 ile, Keplr/Web3Auth sosyal giriş olayında anahtarları açığa çıkan belirli hesaplar fonlarını sadece tek bir kurtarma (whitehat) adresine gönderebiliyor. Mocha'da bu listede üç test hesabı var.
 - Önce yeni sürümü derleyip indiriyoruz, sonra servisleri yeniden başlatıyoruz. Böylece node'un kapalı kaldığı süre birkaç saniye olur.
 
 ### celestia-app Güncellemek
 ```
-APP_VERSION=v11.0.0-mocha
+APP_VERSION=v11.0.1-mocha
 cd $HOME/celestia-app
 git fetch --tags
 git checkout -f tags/$APP_VERSION
@@ -261,7 +261,7 @@ sudo systemctl restart celestia-appd && sudo journalctl -u celestia-appd -f
 ### Fibre Güncellemek
 - Fibre, celestia-app ile aynı sürümden indirilir. Fibre verisini /data/fibre dışında bir yerde tutuyorsanız komutlardaki /data/fibre kısmını kendi klasörünüzle değiştirin.
 ```
-APP_VERSION=v11.0.0-mocha
+APP_VERSION=v11.0.1-mocha
 cd $HOME
 wget https://github.com/celestiaorg/celestia-app/releases/download/$APP_VERSION/fibre_Linux_x86_64.tar.gz
 wget https://github.com/celestiaorg/celestia-app/releases/download/$APP_VERSION/checksums.txt
@@ -272,12 +272,12 @@ rm fibre_Linux_x86_64.tar.gz checksums.txt
 
 - checksum kontrolü OK verdiyse Fibre'ı durdurup yeni dosyayı yerine koyun ve ayarları eşitleyin.
 ```
-sudo systemctl stop fibre
+sudo systemctl stop fibre-mocha5
 sudo mv fibre /usr/local/bin/
 fibre version
 celestia-appd config sync --fibre-home /data/fibre --dry-run
 celestia-appd config sync --fibre-home /data/fibre
-sudo systemctl start fibre && sudo journalctl -u fibre -f
+sudo systemctl start fibre-mocha5 && sudo journalctl -u fibre-mocha5 -f
 ```
 
 ### Güncelleme Kontrolü
