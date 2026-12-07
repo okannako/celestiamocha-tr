@@ -2,7 +2,7 @@
 
 * Celestia Mocha test ağı uzun süredir aktif bir şekilde çalışıyor ve geliştirmeler sürekli devam ettiği için belirsiz bir süre zarfında çalışmaya devam edecek. Ağ şu an mocha-5 üzerinde çalışıyor (mocha-4'teki validatorler taşınmadı, mocha-5'te yeniden oluşturulması gerekiyor).
 
-* Bu kılavuz içerisinde adım adım ilerleyerek test ağında Validator, Fibre, Bridge ve Light Node çalıştırabilir, ağa katkıda bulunabilirsiniz. Kılavuz güncel sürümlere göre hazırlanmıştır (celestia-app v11.0.1-mocha, celestia-node v0.36.0-mocha).
+* Bu kılavuz içerisinde adım adım ilerleyerek test ağında Validator, Fibre, Bridge ve Light Node çalıştırabilir, ağa katkıda bulunabilirsiniz. Kılavuz güncel sürümlere göre hazırlanmıştır (celestia-app v11.0.1-mocha, celestia-node v0.36.1-mocha).
 
 * Full Storage Node tipi celestia-node'dan kaldırıldı. Bütün veriyi tutmak isteyenler Bridge Node'u --archival ile çalıştırabilir.
 
@@ -323,13 +323,13 @@ cd $HOME
 rm -rf celestia-node
 git clone https://github.com/celestiaorg/celestia-node.git
 cd celestia-node/
-git checkout tags/v0.36.0-mocha
+git checkout tags/v0.36.1-mocha
 make build
 make install
 make cel-key
 ```
 
-- Versiyon Kontrol ```celestia version``` >>> v0.36.0-mocha
+- Versiyon Kontrol ```celestia version``` >>> v0.36.1-mocha
 
 ### Init İşlemi
 - Kendi consensus node'unuz varsa rpc-mocha.pops.one yerine onun IP'sini yazın (o node'da gRPC açık olmalı).
@@ -444,7 +444,7 @@ cd $HOME
 rm -rf celestia-node
 git clone https://github.com/celestiaorg/celestia-node.git
 cd celestia-node/
-git checkout tags/v0.36.0-mocha
+git checkout tags/v0.36.1-mocha
 make build
 make install
 make cel-key
@@ -509,8 +509,8 @@ rm -rf $HOME/.celestia-light-mocha-5
 
 ## Bridge ve Light Node Güncelleme
 
-- Bu bölüm, bu kılavuzla kurulmuş bir Bridge veya Light Node'u yeni sürüme geçirmek içindir. Son güncelleme: **v0.36.0-mocha**. Sonraki güncellemelerde sadece NODE_VERSION satırını değiştirmeniz yeterlidir.
-- **v0.36.0-mocha zorunlu bir güncelleme.** celestia-app v11 desteği getiriyor. Ağ v11'e geçtiğinde eski sürümdeki Bridge ve Light Node'lar çalışmayı durduracak, bu yüzden v11 aktif olmadan önce güncelleyin.
+- Bu bölüm, bu kılavuzla kurulmuş bir Bridge veya Light Node'u yeni sürüme geçirmek içindir. Son güncelleme: **v0.36.1-mocha**. Sonraki güncellemelerde sadece NODE_VERSION satırını değiştirmeniz yeterlidir.
+- **v0.36.1-mocha** güvenlik ve kararlılık düzeltmeleri içeriyor. Bridge ve Light Node'larınızı en kısa sürede güncelleyin.
 
 ### Go Güncellemek
 - celestia-node'u derlemek için Go 1.26.10 veya üstü gerekiyor. `go version` zaten 1.26.10 veya üstünü gösteriyorsa bu adımı atlayın.
@@ -527,7 +527,7 @@ go version
 
 ### celestia-node Güncellemek
 ```
-NODE_VERSION=v0.36.0-mocha
+NODE_VERSION=v0.36.1-mocha
 cd $HOME/celestia-node
 git fetch --tags
 git checkout -f tags/$NODE_VERSION
