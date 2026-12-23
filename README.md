@@ -27,7 +27,7 @@ sudo apt install make -y
 
 ### Go Yüklemek
 ```
-ver="1.26.10"
+ver="1.26.12"
 cd $HOME
 wget "https://go.dev/dl/go$ver.linux-amd64.tar.gz"
 sudo rm -rf /usr/local/go
@@ -50,7 +50,7 @@ make install
 celestia-appd version
 ```
 
-### Inıt Node
+### Init Node
 ```
 celestia-appd init "Node Name" --chain-id mocha-5
 ```
@@ -86,8 +86,8 @@ sed -i -e '/^\[grpc\]/,/^\[/{s/^enable *=.*/enable = true/; s/^address *=.*/addr
 sed -i -e 's/^priv_validator_grpc_laddr *=.*/priv_validator_grpc_laddr = "127.0.0.1:26669"/' $HOME/.celestia-app/config/config.toml
 ```
 
-### Cüzdan Oluşturnmak
-- Aşağıdaki kodu girdiğinizde ekranda size şifre koymanızı ister ve bundan sonra cüzdan adresinizi, cüzdanın gizli kelimelerini gösteriri. Bunları mutlaka kaydedin, herhangi bir geri getirme durumunda bu kelimeler gerekli.
+### Cüzdan Oluşturmak
+- Aşağıdaki kodu girdiğinizde ekranda size şifre koymanızı ister ve bundan sonra cüzdan adresinizi, cüzdanın gizli kelimelerini gösterir. Bunları mutlaka kaydedin, herhangi bir geri getirme durumunda bu kelimeler gerekli.
 
 ```
 celestia-appd keys add cuzdanadı
@@ -114,7 +114,7 @@ WantedBy=multi-user.target
 EOF
 ```
 
-### Node Başlatmnak
+### Node Başlatmak
 ```
 sudo systemctl daemon-reload
 sudo systemctl enable celestia-appd
@@ -306,7 +306,7 @@ sudo apt install make -y
 
 ### Go Yüklemek
 ```
-ver="1.26.10"
+ver="1.26.12"
 cd $HOME
 wget "https://go.dev/dl/go$ver.linux-amd64.tar.gz"
 sudo rm -rf /usr/local/go
@@ -427,7 +427,7 @@ sudo apt install make -y
 
 ### Go Yüklemek
 ```
-ver="1.26.10"
+ver="1.26.12"
 cd $HOME
 wget "https://go.dev/dl/go$ver.linux-amd64.tar.gz"
 sudo rm -rf /usr/local/go
@@ -515,7 +515,7 @@ rm -rf $HOME/.celestia-light-mocha-5
 ### Go Güncellemek
 - celestia-node'u derlemek için Go 1.26.10 veya üstü gerekiyor. `go version` zaten 1.26.10 veya üstünü gösteriyorsa bu adımı atlayın.
 ```
-ver="1.26.10"
+ver="1.26.12"
 cd $HOME
 wget "https://go.dev/dl/go$ver.linux-amd64.tar.gz"
 sudo rm -rf /usr/local/go
